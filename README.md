@@ -7,6 +7,30 @@ and `/admin-static` here, and every other path goes to the storefront, checkout 
 Phase 1 is **read-only**. The catalog and orders are web-kit's mock data, and customers are real accounts from
 auth-service. Create, update and delete screens arrive in Phase 2 with the catalog and order services.
 
+## Install
+
+`@dmitra088/nextshop-web-kit` comes from GitHub Packages, which needs a token even for your own private packages.
+`.npmrc` reads it from `NODE_AUTH_TOKEN`, and the GitHub CLI's token works (it has `read:packages`):
+
+```powershell
+# PowerShell (the variable lasts for this terminal only)
+$env:NODE_AUTH_TOKEN = gh auth token
+npm ci
+```
+
+```sh
+# Git Bash, macOS, Linux
+NODE_AUTH_TOKEN=$(gh auth token) npm ci
+```
+
+Without it npm stops with `E401 Unauthorized … nextshop-web-kit`. If a failed install leaves a half-written
+`node_modules` that Windows won't let npm remove (`EPERM`), close editors using the folder, delete `node_modules` and
+run the install again.
+
+On its own this repo runs only the admin zone, at http://localhost:3103. To run the whole site, clone
+[nextshop-infra](https://github.com/dmitra088/nextshop-infra), the workspace root: `npm run clone` there fetches every
+repo into place, then `npm install` (with the same token) and `npm run dev` serve it at http://localhost:3000.
+
 ## Routes
 
 | Path | What it is | Access |
