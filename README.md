@@ -1,5 +1,12 @@
 # nextshop-admin
 
+[![CI](https://github.com/dmitra088/nextshop-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-admin/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 The NextShop **admin zone**: the back office for the people who run the shop. It's one of four Next.js 16
 [multi-zones](https://nextjs.org/docs/app/guides/multi-zones) behind a single origin. The gateway (Caddy) sends `/admin`
 and `/admin-static` here, and every other path goes to the storefront, checkout or account zone, or to a service.
@@ -141,3 +148,7 @@ because root `public/` paths belong to the storefront.
   non-root runtime (uid 1001). It sets `HOSTNAME=0.0.0.0` and `PORT=3000`, has a Node `fetch` healthcheck, and runs
   `CMD ["node","server.js"]`.
 - **Dependabot**: monthly grouped updates for npm and GitHub Actions.
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra
