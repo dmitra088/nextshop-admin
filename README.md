@@ -92,7 +92,7 @@ validates them with zod at startup (`lib/env.ts`), and production refuses to sta
 
 | Variable | Local | Production |
 |---|---|---|
-| `PUBLIC_URL` | `http://localhost:3000` | `https://dXXXX.cloudfront.net` |
+| `PUBLIC_URL` | `http://localhost:3000` | `https://140-245-254-0.sslip.io` (the VM; `https://dXXXX.cloudfront.net` on AWS) |
 | `AUTH_INTERNAL_URL` | `http://localhost:4000` | `http://auth-service:4000` |
 | `GIT_SHA` | `dev` | Build arg → env. Reported by the health route and part of `deploymentId`. |
 
@@ -140,10 +140,11 @@ because root `public/` paths belong to the storefront.
 - **Deploy** (`.github/workflows/deploy.yml`, pushes to `main`, gated by the repo variable `DEPLOY_ENABLED=true`):
   calls `dmitra088/nextshop-infra/.github/workflows/deploy-app.yml` with `app: admin` and
   `health-path: /admin-static/healthz`. That workflow:
-  1. Builds the arm64 image from the `Dockerfile`, with the npm token as a BuildKit secret.
-  2. Pushes it to ECR.
-  3. Rolls it out on the host with SSM.
-  4. Checks that `https://<cloudfront>/admin-static/healthz` reports the new commit's sha.
+  1. Builds the image from the `Dockerfile`, with the npm token as a BuildKit secret, for the deploy target's platform:
+     linux/amd64 for the Oracle VM that runs the live demo today, arm64 for AWS.
+  2. Ships it: streamed over SSH to the VM, or pushed to ECR on AWS.
+  3. Rolls it out on the host (over SSH on the VM, with SSM on AWS).
+  4. Checks that `/admin-static/healthz` on the public URL reports the new commit's sha.
 - **Image**: multi-stage `node:24-alpine`, runs `next build` with `ARG GIT_SHA`, and copies the standalone output to a
   non-root runtime (uid 1001). It sets `HOSTNAME=0.0.0.0` and `PORT=3000`, has a Node `fetch` healthcheck, and runs
   `CMD ["node","server.js"]`.
